@@ -3,9 +3,9 @@ import './App.css';
 
 function App() {
   return (
-    <div>
+    <main className="App">
       Hello World
-    </div>
+    </main>
   );
 }
 
