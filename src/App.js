@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { HashRouter, Switch, Route } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
 import './App.css';
 
@@ -9,16 +9,9 @@ import axios from 'axios';
 /*Application export*/
 import Login from './Components/Login.js';
 import Dashboard from './Components/Dashboard.js';
+import ProtectedRoutes from './Components/ProtectedRoutes.js';
 
 axios.defaults.headers.common['X-Requested-With'] = 'XmlHttpRequest';
-
-const ProtectedRoutes = ({children, authRequired, ...rest}) => {
-  return (
-    <Route {...rest}>
-      {!authRequired ? children : <Navigate to="/login" />}
-      </Route>
-  );
-};
 
 
 function App(props) {
@@ -26,37 +19,15 @@ function App(props) {
   /*Is authentication required? */
   const [authRequired, setAuthRequired] = useState(false);
   const [logoutError, showLogoutError] = useState(false)
+  const [data, setData] = useState('')
 
-  useEffect(() => {
-    async function fetchData() {
-      if(!authRequired) {
-        try {
-          const r = await axios.get('url')
-        } catch(e) {
-          if(e.response && e.response.status === 401) {
-            setAuthRequired(true)
-          }
-        }
-      }
-    }
-    fetchData();
-  }, [authRequired]);
 
   return (
-    <main className="App">
-         <HashRouter>
-                <Switch>
-                    <Route path="/login">
-                        <Login
-                            authRequired={authRequired} setAuthRequired={setAuthRequired}
-                            clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}
-                            />
-                    </Route>
-                    <ProtectedRoute authRequired={authRequired} path="/">
-                        <Hello setAuthRequired={setAuthRequired} />
-                    </ProtectedRoute>
-                </Switch>
-            </HashRouter>
+    <main>
+      <Routes>
+          <Route path="/" element={ <Login clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}/> }></Route>
+          <Route path="/dashboard" element={ <ProtectedRoutes/> }></Route>
+      </Routes>
     </main>
   );
 }
