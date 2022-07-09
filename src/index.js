@@ -1,19 +1,19 @@
 import {BrowserRouter} from 'react-router-dom';
 import React from 'react';
-import {createRoot} from 'react-dom/client';
+import { render } from 'react-dom';
 import reportWebVitals from './reportWebVitals';
 
 import './index.css';
 import App from './App';
 
 const rootElement = document.getElementById('root')
-const root = createRoot(rootElement)
-root.render(
+render(
   <React.StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </React.StrictMode>
+  </React.StrictMode>,
+  rootElement
 );
 
 // If you want to start measuring performance in your app, pass a function
