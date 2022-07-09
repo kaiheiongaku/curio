@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, HashRouter } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
 import './App.css';
 
@@ -15,7 +15,7 @@ import NavBar from './Components/NavBar.js';
 axios.defaults.headers.common['X-Requested-With'] = 'XmlHttpRequest';
 
 
-function App(props) {
+function App() {
 
   /*Is authentication required? */
   const [authRequired, setAuthRequired] = useState(false);
@@ -24,15 +24,15 @@ function App(props) {
 
 
   return (
-    <body>
+    <>
       <NavBar />
-      <main>
+      <main className="App">
         <Routes>
             <Route path="/" element={ <Login clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}/> }></Route>
             <Route path="/dashboard" element={ <ProtectedRoutes/> }></Route>
         </Routes>
       </main>
-    </body>
+    </>
   );
 }
 
