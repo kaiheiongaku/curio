@@ -10,6 +10,7 @@ import axios from 'axios';
 import Login from './Components/Login.js';
 import Dashboard from './Components/Dashboard.js';
 import ProtectedRoutes from './Components/ProtectedRoutes.js';
+import NavBar from './Components/NavBar.js';
 
 axios.defaults.headers.common['X-Requested-With'] = 'XmlHttpRequest';
 
@@ -23,12 +24,15 @@ function App(props) {
 
 
   return (
-    <main>
-      <Routes>
-          <Route path="/" element={ <Login clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}/> }></Route>
-          <Route path="/dashboard" element={ <ProtectedRoutes/> }></Route>
-      </Routes>
-    </main>
+    <body>
+      <NavBar />
+      <main>
+        <Routes>
+            <Route path="/" element={ <Login clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}/> }></Route>
+            <Route path="/dashboard" element={ <ProtectedRoutes/> }></Route>
+        </Routes>
+      </main>
+    </body>
   );
 }
 
