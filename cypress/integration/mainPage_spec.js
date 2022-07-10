@@ -7,7 +7,7 @@ describe('Main Page', () => {
     cy.get('.nav-bar')
     .contains('Megaphone Icon')
     cy.get('button')
-    .contains('Log In With Google')
+    .contains('Sign in')
 
   })
 
