@@ -41,7 +41,7 @@ function App() {
 
     google.accounts.id.renderButton(
       document.getElementById('signInDiv'), 
-      { theme: 'outline', size: 'large', "data-login_uri": 'http://localhost:3000/dashboard'}
+      { theme: 'outline', size: 'large', redirect_uri: 'http://localhost:3000/dashboard'}
     )
   }, [])
 
