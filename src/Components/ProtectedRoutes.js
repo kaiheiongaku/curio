@@ -3,11 +3,12 @@ import { Route } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
 import Dashboard from './Dashboard.js';
 
-const ProtectedRoutes = ({children, setAuthRequired, authRequired, ...rest}) => {
+const ProtectedRoutes = ({user, signOut}) => {
+  let showData = user ? <Dashboard user={user} signOut={signOut} /> : null;
   return (
-    <Route {...rest}>
-      {!authRequired ? <Dashboard setAuthRequired={setAuthRequired} /> : <Navigate to="/login" />}
-      </Route>
+    <section className="dashboard">
+    {showData}
+    </section>
   );
 };
 

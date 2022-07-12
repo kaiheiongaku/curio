@@ -1,9 +1,17 @@
 import React from 'react';
 
-const Dashboard = () => {
+const Dashboard = ({user, signOut}) => {
+  console.log("hello", user)
   return (
     <section>
-      <p>Hello darkness, my old friend!</p>
+    {Object.keys(user).length != 0 &&
+    <button id="signOutButton" onClick={(e) => signOut(e)}>Sign Out</button>
+    }
+    { user &&
+      <div>
+        <img src={user.picture}/>
+        <h3>{user.name}</h3>
+      </div>}
       </section>
   )
 }
