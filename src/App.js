@@ -24,7 +24,7 @@ function App() {
     var userObject = jwt_decode(response.credential);
     console.log(userObject);
     setUser(userObject)
-    document.getElementById('signInDiv').hidden = true
+    document.getElementById('signInDiv').hidden = true;
   }
 
   const handleSignOut = (e) => {
@@ -41,7 +41,7 @@ function App() {
 
     google.accounts.id.renderButton(
       document.getElementById('signInDiv'), 
-      { theme: 'outline', size: 'large'}
+      { theme: 'outline', size: 'large', "data-login_uri": 'http://localhost:3000/dashboard'}
     )
   }, [])
 
@@ -53,16 +53,8 @@ function App() {
       <NavBar />
       <main className="App">
             <div id="signInDiv"></div>
-            { Object.keys(user).length != 0 &&
-            <button id="signOutButton" onClick={(e) => handleSignOut()}>Sign Out</button>
-            }
-            { user &&
-              <div>
-                <img src={user.picture}/>
-                <h3>{user.name}</h3>
-              </div>}
         <Routes>
-            <Route path="/dashboard" element={ <ProtectedRoutes/> }></Route>
+            <Route path="/dashboard" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
         </Routes>
       </main>
     </>
