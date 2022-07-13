@@ -4,7 +4,7 @@ import { Navigate } from 'react-router-dom';
 import Dashboard from './Dashboard.js';
 
 const ProtectedRoutes = ({user, signOut}) => {
-  let showData = user ? <Dashboard user={user} signOut={signOut} /> : null;
+  let showData = user.email_verified ? <Dashboard user={user} signOut={signOut} /> : null;
   return (
     <section className="dashboard">
     {showData}
