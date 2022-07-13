@@ -1,18 +1,29 @@
+import './index.css';
+import App from './App';
 import {BrowserRouter} from 'react-router-dom';
 import React from 'react';
 import { render } from 'react-dom';
 import reportWebVitals from './reportWebVitals';
 
-import './index.css';
-import App from './App';
+
+import { ApolloProvider } from '@apollo/react-hooks';
+import ApolloClient from 'apollo-boost';
+
+const client = new ApolloClient({
+  uri: 'https://megaphone-api.herokuapp.com/graphql'
+});
+
+
 
 const rootElement = document.getElementById('root')
 render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>,
+  <ApolloProvider client={client}>
+    <React.StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </React.StrictMode>
+  </ApolloProvider>,
   rootElement
 );
 
