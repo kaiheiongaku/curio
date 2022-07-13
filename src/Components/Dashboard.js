@@ -2,6 +2,7 @@ import React from 'react';
 
 const Dashboard = ({user, signOut}) => {
   console.log("hello", user)
+  console.log("yea?", user.email_verified)
   return (
     <section>
     {Object.keys(user).length != 0 &&
