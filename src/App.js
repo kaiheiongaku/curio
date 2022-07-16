@@ -12,12 +12,29 @@ import Dashboard from './Components/Dashboard.js';
 import ProtectedRoutes from './Components/ProtectedRoutes.js';
 import NavBar from './Components/NavBar.js';
 
-axios.defaults.headers.common['X-Requested-With'] = 'XmlHttpRequest';
+/*apollo-client/gql hooks*/
+import gql from 'graphql-tag';
+import { Mutation } from '@apollo/react-components';
 
+const CREATE_USER = gql`
+mutation CreateUser {
+  createUser(input: {email: $email, isAdmin: Boolean}) {
+    id
+    isAdmin
+    email
+  }
+}
+`;
 
 function App() {
-  /*Is authentication required? */
   const [user, setUser] = useState({})
+
+  console.log(user.name)
+  console.log(user.email)
+  console.log(user.hd)
+
+
+
 
   const handleCallbackResponse = (response) => {
     console.log("Encoded JWT ID token: " + response.credential);
@@ -41,8 +58,13 @@ function App() {
 
     google.accounts.id.renderButton(
       document.getElementById('signInDiv'), 
-      { theme: 'outline', size: 'large', redirect_uri: 'http://localhost:3000/dashboard'}
+      { 'theme': 'outline', 
+        'size': 'large', 
+        'ux_mode': 'redirect',
+        'redirect_uri': 'http://localhost:3000/dashboard'}
     )
+
+    ; <Navigate to="/dashboard"/>
   }, [])
 
 //If we have no user, we want to show the sign-in button
@@ -50,9 +72,14 @@ function App() {
 
   return (
     <>
-      <NavBar />
       <main className="App">
-            <div id="signInDiv"></div>
+            <NavBar />
+     <Mutation mutation={CREATE_USER}>
+      {(createUser, { data }) => (
+        createUser({ variables: {email: user.email, isAdmin: true}})
+        )} 
+      </Mutation>
+            <div id="signInDiv"></div> 
         <Routes>
             <Route path="/dashboard" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
         </Routes>
