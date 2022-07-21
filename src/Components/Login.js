@@ -2,8 +2,21 @@ import React, { useEffect, useState } from "react";
 import jwt_decode from 'jwt-decode';
 import { Navigate, NavLink } from 'react-router-dom';
 
-const Login = () => {
+//gql
+import gql from 'graphql-tag';
+import { Mutation, useMutation } from '@apollo/react-components';
 
+const CREATE_USER = gql`
+mutation CreateUser {
+  createUser(input: {email: $email}) {
+    id
+    email
+  }
+}
+`;
+
+const Login = () => {
+  const [createUser] = useMutation(CREATE_USER)
   const [user, setUser] = useState('')
 
   console.log(user.name)
@@ -33,9 +46,9 @@ const Login = () => {
       'size': 'large',
       'ux_mode': 'redirect',
       'redirect_uri': "http://localhost:3000/dashboard",
-      'onSuccess': <NavLink to="/dashboard"/>
     }, 
     );
+    createUser({ variables: {email: user.email}})
   }, []);
   
   return (
