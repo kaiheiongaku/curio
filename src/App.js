@@ -40,7 +40,7 @@ function App() {
             <NavBar />
      <Mutation mutation={CREATE_USER}>
       {(createUser, { data }) => (
-        createUser({ variables: {email: user.email, isAdmin: true}})
+        createUser({ variables: {email: user.email}})
         )} 
       </Mutation>
         <Routes>
