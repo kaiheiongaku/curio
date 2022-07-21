@@ -9,22 +9,12 @@ import ProtectedRoutes from './Components/ProtectedRoutes.js';
 import NavBar from './Components/NavBar.js';
 
 /*apollo-client/gql hooks*/
-import gql from 'graphql-tag';
-import { Mutation } from '@apollo/react-components';
 import Login from './Components/Login';
 
-const CREATE_USER = gql`
-mutation CreateUser {
-  createUser(input: {email: $email, isAdmin: Boolean}) {
-    id
-    isAdmin
-    email
-  }
-}
-`;
 
 function App() {
   const [user, setUser] = useState('')
+  const [error, setError] = useState('')
 
   const handleSignOut = (e) => {
     setUser({})
@@ -38,11 +28,14 @@ function App() {
     <>
       <main className="App">
             <NavBar />
-     <Mutation mutation={CREATE_USER}>
+     {/* <Mutation mutation={CREATE_USER}>
       {(createUser, { data }) => (
         createUser({ variables: {email: user.email}})
-        )} 
-      </Mutation>
+        )
+        .then(data => console.log(data))
+        .catch(error => setError(error))} 
+      </Mutation> */}
+
         <Routes>
             <Route path="/" element={<Login />}></Route>
             <Route path="/dashboard" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
