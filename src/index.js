@@ -9,9 +9,40 @@ import reportWebVitals from './reportWebVitals';
 import { ApolloProvider } from '@apollo/react-hooks';
 import ApolloClient from 'apollo-boost';
 
-const client = new ApolloClient({
+const httpLink = new HttpLink({
   uri: 'https://megaphone-api.herokuapp.com/graphql'
 });
+
+const operationNameLink = new ApolloLink((operation, forward) => {
+  operation.setContext(({ headers }) => ({
+    headers: {
+      'x-gql-operation-name': operation.operationName,
+      ...headers
+    }
+  }))
+  return forward(operation);
+})
+
+const client = new ApolloClient({
+  link: concat(operationNameLink, httpLink),
+  cache: new InMemoryCache()
+});
+
+
+
+// const client = new ApolloClient({
+//   uri: 'https://megaphone-api.herokuapp.com/graphql'
+// });
+
+// const operationNameLink = new ApolloLink((operation, forward) => {
+//   operation.setContext(({ headers }) => ({
+//     headers: {
+//       'x-gql-operation-name': operation.operationName,
+//       ...headers
+//     }
+//   }))
+//   return forward(operation);
+//})
 
 
 
