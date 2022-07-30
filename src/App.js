@@ -13,32 +13,13 @@ import Login from './Components/Login';
 
 
 function App() {
-  const [user, setUser] = useState('')
-  const [error, setError] = useState('')
-
-  const handleSignOut = (e) => {
-    setUser({})
-    document.getElementById('signInDiv').hidden = false
-  }
-
-//If we have no user, we want to show the sign-in button
-//If we have a user, we want to show the dashboard/log-out functionality
-
   return (
     <>
       <main className="App">
             <NavBar />
-     {/* <Mutation mutation={CREATE_USER}>
-      {(createUser, { data }) => (
-        createUser({ variables: {email: user.email}})
-        )
-        .then(data => console.log(data))
-        .catch(error => setError(error))} 
-      </Mutation> */}
-
         <Routes>
-            <Route path="/" element={<Login />}></Route>
-            <Route path="/dashboard" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
+            <Route path="*" element={<Login />}></Route>
+            {/* <Route path="/dashboard" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route> */}
         </Routes>
       </main>
     </>
