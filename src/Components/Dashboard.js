@@ -12,11 +12,11 @@ const Dashboard = ({user, signOut}) => {
       {Object.keys(user).length !== 0 &&
       <button id="signOutButton" onClick={(e) => signOut(e)}>Sign Out</button>
       }
-      { user &&
+      {/* { user &&
         <div className="user-info-display">
           <img src={user.picture} alt="users-pic"/>
           <h3>{user.name}</h3>
-        </div>}
+        </div>} */}
       </section>
     </section>
   )
