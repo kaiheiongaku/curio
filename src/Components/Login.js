@@ -17,6 +17,10 @@ const Login = () => {
   console.log(user.email)
   console.log(user.hd)
 
+  const goToDash = () => {
+    return <Navigate to="/dashboard"></Navigate>
+  }
+
   const postUserInfo = () => {
     return fetch('https://megaphone-api.herokuapp.com/graphql', {
       method: 'POST',
@@ -66,13 +70,10 @@ google.accounts.id.renderButton(
   'size': 'large',
   'ux_mode': 'redirect',
   'redirect_uri': "http://localhost:3000/dashboard",
+  'onSuccess': goToDash
 }, 
 
 );
-<Routes>
-  <Route path="/redirect" element={ <Navigate replace to="/dashboard" /> } />
-</Routes>
-// createUser({ variables: {email: user.email}})
 
 }, []);
 
