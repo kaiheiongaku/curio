@@ -1,0 +1,11 @@
+.trending-container {
+  width: 40vw;
+  margin-left: 10vw;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.all-keywords {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr)
+}
