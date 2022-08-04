@@ -25,7 +25,7 @@ const Dashboard = ({user, signOut}) => {
         data={trendingData} 
         />
         <Routes>
-          <Route path="*/get-topics" element={<GetTopics />}></Route>
+          <Route path="/get-topics" element={<GetTopics />}></Route>
         </Routes>
       {/* { user &&
         <div className="user-info-display">
