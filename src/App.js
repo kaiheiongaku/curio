@@ -19,7 +19,6 @@ function App() {
             <NavBar />
         <Routes>
             <Route path="*" element={<Login />}></Route>
-            {/* <Route path="/dashboard" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route> */}
         </Routes>
       </main>
     </>

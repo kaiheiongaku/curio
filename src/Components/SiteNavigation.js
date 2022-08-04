@@ -7,17 +7,21 @@ const SiteNavigation = () => {
     <section className="site-navigation">
       <div className="static-nav-button">
         <NavigationButton
-          title="Dashboard
-          " />
+          title="Dashboard"
+          navTo="/dashboard"
+           />
       </div>
       <NavigationButton 
         title="Get Topics"
+        navTo="/get-topics"
         />
       <NavigationButton 
         title="My Topics"
+        navTo="/my-topics"
       />
       <NavigationButton 
         title="Settings"
+        navTo="/settings"
       />
     </section>
   )

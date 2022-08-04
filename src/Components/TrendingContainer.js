@@ -8,6 +8,7 @@ const TrendingContainer = ({data}) => {
         <TrendingKeyWords 
           word={data.word}
           number={data.number}
+          key={data.word}
           />
       )
     })

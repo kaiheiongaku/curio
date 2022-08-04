@@ -1,12 +1,15 @@
 import React from "react";
+import { NavLink } from 'react-router-dom'
 import '../Styling/NavigationButton.css'
 
-const NavigationButton = ({title}) => {
+const NavigationButton = ({title, navTo}) => {
   return (
     <div className="nav-buttons">
-      <button className="nav-button">
-        {title}
-      </button>
+      <NavLink to={navTo}> 
+        <button className="nav-button">
+          {title}
+        </button>
+      </NavLink>
     </div>
   )
 }
