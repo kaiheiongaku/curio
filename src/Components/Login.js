@@ -88,7 +88,7 @@ google.accounts.id.renderButton(
     <div id="signInDiv">
     </div> 
     <Routes>
-      <Route path="/dashboard" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
+      <Route path="/dashboard/*" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
     </Routes>
 
     </>
