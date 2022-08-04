@@ -1,13 +1,14 @@
 import React from 'react';
 import SiteNavigation from './SiteNavigation';
 import TrendingContainer from './TrendingContainer';
+import GetTopics from './GetTopics';
 import '../Styling/Dashboard.css'
 
 
 const Dashboard = ({user, signOut}) => {
-
-  let words = ["Python", "Kubernetes", "Css", "HTML", "VS Code", "Node", "Express", "Cypress", "Jenkins"]
-  let numbers = [6, 7, 8, 9, 6, 7, 9]
+  let trendingData = [{word: "Python", number: "+5"}, {word: "Python", number: "+5"}, {word: "Python", number: "+5"}, {word: "Python", number: "+5"},
+  {word: "Python", number: "+5"}, {word: "Python", number: "+5"}, {word: "Python", number: "+5"}, {word: "Python", number: "+5"},   
+  {word: "Python", number: "+5"}]
 
   console.log("hello", user)
   console.log("yea?", user.email_verified)
@@ -18,10 +19,10 @@ const Dashboard = ({user, signOut}) => {
       {Object.keys(user).length !== 0 &&
       <button id="signOutButton" onClick={(e) => signOut(e)}>Sign Out</button>
       }
-      <TrendingContainer 
-        words={words} 
-        numbers={numbers}
-        />
+      {/* <TrendingContainer 
+        data={trendingData} 
+        /> */}
+      <GetTopics />
       {/* { user &&
         <div className="user-info-display">
           <img src={user.picture} alt="users-pic"/>

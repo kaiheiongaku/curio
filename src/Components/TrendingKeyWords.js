@@ -5,7 +5,7 @@ const TrendingKeyWords = ({word, number}) => {
   return (
     <div className='key-words'>
       <p>{word}</p>
-      <button></button>
+      <p>--</p>
       <p>{number}</p>
     </div>
   )

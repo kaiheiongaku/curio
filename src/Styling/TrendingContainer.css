@@ -1,11 +1,18 @@
 .trending-container {
-  width: 40vw;
-  margin-left: 10vw;
+  width: 70vw;
+  margin: 10vh 0 0 10vw;
   background-color: white;
   border-radius: 10px;
+  font-size: 20px;
+}
+
+.title-section {
+  display: flex;
+  padding-left: 2rem;
 }
 
 .all-keywords {
   display: grid;
-  grid-template-columns: repeat(3, 1fr)
+  grid-template-columns: repeat(3, 1fr);
+  padding-left: 2rem;
 }

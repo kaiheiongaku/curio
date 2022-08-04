@@ -2,15 +2,15 @@ import React from "react";
 import TrendingKeyWords from "./TrendingKeyWords";
 import '../Styling/TrendingContainer.css'
 
-const TrendingContainer = ({words, numbers}) => {
-  let allKeyWords = words.map(word => {
-    return (
-      <TrendingKeyWords 
-        word={word}
-        />
-    )
-  })
-
+const TrendingContainer = ({data}) => {
+    let allKeyWords = data.map(data => {
+      return (
+        <TrendingKeyWords 
+          word={data.word}
+          number={data.number}
+          />
+      )
+    })
 
   return(
     <section className="trending-container">
