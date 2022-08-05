@@ -1,8 +1,8 @@
 import React from 'react';
-import Dashboard from './Dashboard.js';
+import MainPage from './MainPage.js';
 
 const ProtectedRoutes = ({user, signOut}) => {
-  let showData = user.email_verified ? <Dashboard user={user} signOut={signOut} /> : null;
+  let showData = user.email_verified ? <MainPage user={user} signOut={signOut} /> : null;
   return (
     <section className="dashboard">
     {showData}

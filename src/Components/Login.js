@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
 import jwt_decode from 'jwt-decode';
-import { Navigate, NavLink, Routes, Route } from 'react-router-dom';
+import { Navigate, NavLink, Routes, Route, useParams } from 'react-router-dom';
 
 //gql
-import gql from 'graphql-tag';
-import { useMutation } from '@apollo/react-components';
+
 
 import ProtectedRoutes from './ProtectedRoutes.js';
 
 
 const Login = () => {
+
+  let { id } = useParams("")
   // const [createUser] = useMutation(CREATE_USER)
   const [user, setUser] = useState('')
 
@@ -88,7 +89,7 @@ google.accounts.id.renderButton(
     <div id="signInDiv">
     </div> 
     <Routes>
-      <Route path="/dashboard/*" element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
+      <Route path='dashboard/*' element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
     </Routes>
 
     </>
