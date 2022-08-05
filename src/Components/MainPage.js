@@ -5,8 +5,8 @@ import GetTopics from './GetTopics';
 import '../Styling/MainPage.css'
 
 import { Routes, Route} from 'react-router-dom';
-import Dashboard from './DashBoard';
 import MyTopics from './MyTopics';
+import Dashboard from './Dashboard';
 
 
 const MainPage = ({user, signOut}) => {
@@ -24,7 +24,7 @@ const MainPage = ({user, signOut}) => {
         data={trendingData} 
         /> */}
 
-        {/* <Dashboard /> */}
+        <Dashboard />
            {/* <GetTopics /> */}
            <MyTopics />
     
