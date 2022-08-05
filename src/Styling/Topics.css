@@ -1,0 +1,38 @@
+.topic-info {
+  margin-left: 3rem;
+  display: flex;
+  gap: 3rem;
+  position: relative;
+}
+.topic-info::after {
+  padding: 0;
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid rgb(189, 104, 189);
+  width: 60%;
+}
+
+.topic-title {
+  flex-wrap: wrap;
+  width: 10vw;
+  padding: 0;
+  margin: 0;
+}
+
+.creation-date,
+.gen-date {
+  flex-wrap: wrap;
+  margin-left: 3rem;
+}
+
+.topic-list {
+  margin: 0.6rem 0 0 3rem;
+  border-radius: 7px;
+  height: 2rem;
+  border: none;
+  background-color: purple;
+  color: white;
+}
+

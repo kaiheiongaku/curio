@@ -1,0 +1,8 @@
+.topic-list-container {
+  overflow-y: scroll;
+  margin-left: 3.5rem;
+  background-color: white;
+  height: 75vh;
+  width: 75vw;
+  border-radius: 17px;
+}

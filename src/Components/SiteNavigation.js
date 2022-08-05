@@ -13,15 +13,15 @@ const SiteNavigation = () => {
       </div>
       <NavigationButton 
         title="Get Topics"
-        navTo="/get-topics"
+        navTo="get-topics"
         />
       <NavigationButton 
         title="My Topics"
-        navTo="/my-topics"
+        navTo="my-topics"
       />
       <NavigationButton 
         title="Settings"
-        navTo="/settings"
+        navTo="settings"
       />
     </section>
   )

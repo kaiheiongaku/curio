@@ -8,11 +8,11 @@ const TopicCard = ({topic}) => {
       <h1>{topic}</h1>
       <Buttons 
         label="Add to Cart"
-        className="topic-card-label"
+        className="topic-card"
         />
         <Buttons 
         label="Save Topic"
-        className="topic-card-label"
+        className="topic-card"
         />
     </article>
   )

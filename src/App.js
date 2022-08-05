@@ -18,7 +18,7 @@ function App() {
       <main className="App">
             <NavBar />
         <Routes>
-            <Route path="*" element={<Login />}></Route>
+            <Route path="/*" element={<Login />}></Route>
         </Routes>
       </main>
     </>
