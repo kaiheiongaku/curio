@@ -4,7 +4,7 @@ import '../Styling/NavigationButton.css'
 
 const NavigationButton = ({title, navTo, className}) => {
   return (
-    <div className="nav-buttons">
+    <div>
       <NavLink to={navTo}> 
         <button className={className}>
           {title}

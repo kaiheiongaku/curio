@@ -1,4 +1,19 @@
-.get-topic-container {
+.get-topic-title {
   display: flex;
-  gap: 2rem;
+  flex-direction: flex-start;
+  margin-left: 5rem;
+  font-size: 3.3rem;
+  margin-top: 3rem;;
+  margin-bottom: 0;
+  height: 2rem;
+}
+
+.user-eng-section {
+  margin: 0;
+  height: 40rem;
+  display: flex;
+}
+
+.g-title {
+  margin: 0;
 }

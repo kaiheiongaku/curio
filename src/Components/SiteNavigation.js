@@ -9,19 +9,23 @@ const SiteNavigation = () => {
         <NavigationButton
           title="Dashboard"
           navTo="dashboard"
+          className="site-nav"
            />
       </div>
       <NavigationButton 
         title="Get Topics"
         navTo="get-topics"
+        className="site-nav"
         />
       <NavigationButton 
         title="My Topics"
         navTo="my-topics"
+        className="site-nav"
       />
       <NavigationButton 
         title="Settings"
         navTo="settings"
+        className="site-nav"
       />
     </section>
   )

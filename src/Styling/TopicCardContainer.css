@@ -2,8 +2,9 @@
   background-color: white;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 9rem 0 0 5rem;
+  margin: 4rem 0 0 5rem;
   height: 75vh;
-  width: 34vw;
+  width: 38vw;
   border-radius: 20px;
+  overflow: scroll;
 }

@@ -1,11 +1,35 @@
 .topic-card {
   background-color: purple;
-  width: 10rem;
+  width: 9rem;
   height: 10rem;
-  border-radius: 7px;
-  margin: 2rem 0 0 2rem;
+  border-radius: 15px;
+  margin: 2rem 0 0 1.2rem;
   color: white;
   font-size: 20px;
+}
+
+.topic-card-btn {
+  border: none;
+  border-radius: 7px;
+  height: 1.5rem;
+  width: 6rem;
+  font-size: small;
+  font-weight: 900;
+}
+
+
+.topic-cont {
+  height: 1rem;
+  margin: 0;
+}
+
+.topic {
+  margin: 1rem 0;
+  font-size: 20px;
+}
+
+.button-lining {
+  margin-top: 4rem;
 }
 
 .topic-card-label {
