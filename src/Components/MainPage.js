@@ -25,11 +25,13 @@ const MainPage = ({user, signOut}) => {
         data={trendingData} 
         /> */}
 
-        {/* <Dashboard /> */}
-        <Settings />
+        <Routes>
+          <Route exact path="dashboard" element={ <Dashboard /> }></Route>
+          <Route exact path="get-topics" element={ <GetTopics />}></Route>
+          <Route exact path="my-topics" element={ <MyTopics />}></Route>
+          <Route exact path="settings" element={ <Settings />}></Route>
+          </Routes>
         
-           {/* <GetTopics /> */}
-           {/* <MyTopics /> */}
     
       {/* { user &&<
         <div className="user-info-display">
