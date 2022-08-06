@@ -2,6 +2,7 @@ import React from 'react';
 import SiteNavigation from './SiteNavigation';
 import TrendingContainer from './TrendingContainer';
 import GetTopics from './GetTopics';
+import Settings from './Settings';
 import '../Styling/MainPage.css'
 
 import { Routes, Route} from 'react-router-dom';
@@ -24,9 +25,13 @@ const MainPage = ({user, signOut}) => {
         data={trendingData} 
         /> */}
 
-        <Dashboard />
-           {/* <GetTopics /> */}
-           <MyTopics />
+        <Routes>
+          <Route exact path="dashboard" element={ <Dashboard /> }></Route>
+          <Route exact path="get-topics" element={ <GetTopics />}></Route>
+          <Route exact path="my-topics" element={ <MyTopics />}></Route>
+          <Route exact path="settings" element={ <Settings />}></Route>
+          </Routes>
+        
     
       {/* { user &&<
         <div className="user-info-display">

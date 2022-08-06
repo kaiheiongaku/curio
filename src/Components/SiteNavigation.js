@@ -8,7 +8,7 @@ const SiteNavigation = () => {
       <div className="static-nav-button">
         <NavigationButton
           title="Dashboard"
-          navTo="/dashboard"
+          navTo="dashboard"
            />
       </div>
       <NavigationButton 
