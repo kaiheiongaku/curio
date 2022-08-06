@@ -1,5 +1,7 @@
 import React from 'react';
 import TrendingContainer from './TrendingContainer';
+import GraphContainer from './GraphContainer';
+import '../Styling/Dashboard.css'
 
 const Dashboard = () => {
  
@@ -8,7 +10,13 @@ const Dashboard = () => {
   {word: "JIRA", number: "+5"}]
   
   return (
-    <TrendingContainer data={trendingData} />
+    <section className='dash-section'>
+      <div className='dash-title'>
+        <h1 className='d-title'>Dashboard</h1>
+      </div>
+      <TrendingContainer data={trendingData} />
+      <GraphContainer />
+    </section>
   )
 }
 

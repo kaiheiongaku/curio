@@ -16,7 +16,7 @@ const TrendingContainer = ({data}) => {
   return(
     <section className="trending-container">
       <div className="title-section">
-        <h1>Trending Keywords</h1>
+        <h1 className="container-title">Trending Keywords</h1>
       </div>
       <div className="all-keywords">
          {allKeyWords}

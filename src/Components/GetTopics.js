@@ -6,8 +6,13 @@ import '../Styling/GetTopics.css'
 const GetTopics = () => {
   return (
     <section className="get-topic-container">
+      <div className='get-topic-title'>
+       <h1 className="g-title">Get Topics</h1>
+     </div>
+     <div className="user-eng-section">
       <InputContainer />
       <TopicCardContainer />
+     </div>
     </section>
   )
 }
