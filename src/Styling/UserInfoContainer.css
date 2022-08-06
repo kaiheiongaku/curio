@@ -1,0 +1,10 @@
+.user-info-container {
+  padding: 2rem;
+  display: flex;
+  margin-left: 3rem;
+  background-color: white;
+  width: 65vw;;
+  height: 65vh;
+  gap: 2.5rem;
+  border-radius: 10px;
+}
