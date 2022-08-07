@@ -1,0 +1,7 @@
+.filter-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-left: 1rem;
+  gap: 1.7rem
+}
+
