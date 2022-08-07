@@ -2,8 +2,8 @@
   background-color: white;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 4rem 0 0 5rem;
-  height: 75vh;
+  margin: 5rem 0 0 5rem;
+  height: 35rem;
   width: 38vw;
   border-radius: 20px;
   overflow: scroll;
