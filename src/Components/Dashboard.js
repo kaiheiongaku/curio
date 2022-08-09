@@ -1,30 +1,13 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { UserContext } from "./contexts/UserContext"
-import Login from "./Login"
 import TrendingContainer from './TrendingContainer';
 import GraphContainer from './GraphContainer';
 import '../Styling/Dashboard.css'
 
 const Dashboard = () => {
   const { handleSignOut } = useContext(UserContext)
-  const userCallback = useContext(Login)
   const user = useContext(UserContext);
   console.log(user)
-  useEffect(() => {
-    {
-      /*global google*/
-    }
-    google.accounts.id.initialize({
-      client_id:
-        process.env.REACT_APP_GOOGLE_CLIENT_ID,
-      callback: userCallback
-    });
-
-    google.accounts.id.renderButton(document.getElementById("signInDiv"), {
-      theme: "outline",
-      size: "large"
-    });
-  }, []);
 
   let trendingData = [{word: "Python", number: "+5"}, {word: "Kubernetes", number: "+5"}, {word: "Chai", number: "+5"}, {word: "Node", number: "+5"},
   {word: "Jenkins", number: "+5"}, {word: "HTML", number: "+5"}, {word: "Cypress", number: "+5"}, {word: "Mocha", number: "+5"},

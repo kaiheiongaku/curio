@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-/*import { gql, useQuery } from "@apollo/client";*/
+import { gql, useQuery } from "@apollo/client";
 import jwt_decode from "jwt-decode";
 
 export const UserContext = React.createContext();
@@ -7,6 +7,10 @@ export const UserContext = React.createContext();
 export const UserContextProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
+  const userCallback = response => {
+    handleCallbackResponse(response);
+    /*createUserMutation();*/
+  };
   const handleCallbackResponse = response => {
     console.log("logged in");
     var userObject = jwt_decode(response.credential);
@@ -31,7 +35,7 @@ export const UserContextProvider = ({ children }) => {
     google.accounts.id.initialize({
       client_id:
         "370692924501-o701jqakpplacn0r5cohmiv7q6firec5.apps.googleusercontent.com",
-      callback: handleCallbackResponse
+      callback: userCallback
     });
 
     google.accounts.id.renderButton(document.getElementById("signInDiv"), {
