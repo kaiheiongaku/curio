@@ -21,9 +21,6 @@ function App() {
       <main className="App">
             <NavBar />
             <Dashboard />
-        {/*<Routes>
-            <Route path="/*" element={<Login />}></Route>
-        </Routes>*/}
       </main>
       </UserContextProvider>
     </>
