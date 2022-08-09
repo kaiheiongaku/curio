@@ -11,7 +11,6 @@ import ProtectedRoutes from './Components/ProtectedRoutes.js';
 import NavBar from './Components/NavBar.js';
 
 /*apollo-client/gql hooks*/
-import Login from './Components/Login';
 
 
 function App() {
@@ -21,7 +20,6 @@ function App() {
       <UserContextProvider user={user}>
       <main className="App">
             <NavBar />
-            <Login />
             <Dashboard />
         {/*<Routes>
             <Route path="/*" element={<Login />}></Route>

@@ -5,8 +5,26 @@ import GraphContainer from './GraphContainer';
 import '../Styling/Dashboard.css'
 
 const Dashboard = () => {
-  const { handleSignOut } = useContext(UserContext)
+  const { handleSignOut, userCallback } = useContext(UserContext)
   const user = useContext(UserContext);
+
+  useEffect(() => {
+    {
+      /*global google*/
+    }
+    google.accounts.id.initialize({
+      client_id:
+        process.env.REACT_APP_GOOGLE_CLIENT_ID,
+      callback: userCallback
+    });
+
+    google.accounts.id.renderButton(document.getElementById("signInDiv"), {
+      theme: "outline",
+      size: "large"
+    });
+  }, []);
+
+
   console.log(user)
 
   let trendingData = [{word: "Python", number: "+5"}, {word: "Kubernetes", number: "+5"}, {word: "Chai", number: "+5"}, {word: "Node", number: "+5"},
@@ -15,8 +33,10 @@ const Dashboard = () => {
 
   return (
     <>
+    <div id="signInDiv">
+    </div>
       {console.log(user.user)}
-      {user.user ? (
+      {user.user && (
         <section className='dash-section'>
           <div className='dash-title'>
             <h1 className='d-title'>Dashboard</h1>
@@ -32,12 +52,7 @@ const Dashboard = () => {
               <p className="text-white text-base font-semibold">Logout</p>
             </button>
         </section>
-
-      ) : (
-        <div id="signInDiv">
-        </div>
-      )
-    }
+      )}
     </>
   )
 }
