@@ -1,10 +1,17 @@
 import React from "react";
 import '../Styling/UserInformation.css'
+import EntityInputContainer from "./EntityInputContainer";
+import PersonalInputContainer from "./PersonalInputContainer";
 
 const UserInformation = () => {
   return (
     <section className="user-information">
-      <p>This has information about the user!</p>
+      <PersonalInputContainer
+        section="Personal"
+        />
+      <EntityInputContainer 
+        section="Entity"
+      />
     </section>
   )
 }
