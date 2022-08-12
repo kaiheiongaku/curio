@@ -49,9 +49,9 @@ const handleCallbackResponse = async (response) => {
   console.log("Encoded JWT ID token: " + response.credential);
   var userObject = jwt_decode(response.credential);
   console.log("decoded user data", userObject.hd);
+  setUser(userObject)
   postCompanySite(userObject)
   postUserInfo(userObject)
-  setUser(userObject)
   document.getElementById('signInDiv').hidden = true;
 }
 

@@ -26,8 +26,8 @@ const MainPage = ({user, signOut}) => {
         /> */}
 
         <Routes>
-          <Route exact path="dashboard" element={ <Dashboard /> }></Route>
-          <Route exact path="get-topics" element={ <GetTopics />}></Route>
+          <Route exact path="dashboard" element={ <GetTopics /> }></Route>
+          {/* <Route exact path="get-topics" element={ <GetTopics />}></Route> */}
           <Route exact path="my-topics" element={ <MyTopics />}></Route>
           <Route exact path="settings" element={ <Settings />}></Route>
           </Routes>
