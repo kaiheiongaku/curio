@@ -49,9 +49,9 @@ const handleCallbackResponse = async (response) => {
   console.log("Encoded JWT ID token: " + response.credential);
   var userObject = jwt_decode(response.credential);
   console.log("decoded user data", userObject.hd);
+  setUser(userObject)
   postCompanySite(userObject)
   postUserInfo(userObject)
-  setUser(userObject)
   document.getElementById('signInDiv').hidden = true;
 }
 
@@ -83,7 +83,6 @@ google.accounts.id.renderButton(
     document.getElementById('signInDiv').hidden = false
   }
 
-  
   return (
     <>
     <div id="signInDiv">
@@ -91,7 +90,6 @@ google.accounts.id.renderButton(
     <Routes>
       <Route path='dashboard/*' element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
     </Routes>
-
     </>
   )
 }

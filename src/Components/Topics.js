@@ -6,7 +6,7 @@ const Topics = ({title, creationDate, genDate}) => {
   return (
     <article className='topic-info'>
       <div className='topic-title'>
-        <h4>{title}</h4>
+        <p>{title}</p>
       </div>
       <div className='creation-date'>
       <p>{creationDate}</p>
