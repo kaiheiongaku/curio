@@ -7,6 +7,9 @@ const InputField = () => {
 
   return (
     <form className="input-form">
+      <label for="keywordInput">
+      Keywords:
+      </label>
         <input 
           id="keywordInput"
           type="text"
@@ -15,14 +18,16 @@ const InputField = () => {
         <input 
           id="keywordInput"
           type="text"
-          placeholder="Keyword 1"
+          placeholder="Keyword 2"
         />
         <input 
           id="keywordInput"
           type="text"
-          placeholder="Keyword 1"
+          placeholder="Keyword 3"
         />
-        <button>Generate</button>
+        <div className="btn-container">
+        <button className="generate-btn">Generate</button>
+        </div>
     </form>
   )
 }
