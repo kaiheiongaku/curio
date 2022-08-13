@@ -83,7 +83,6 @@ google.accounts.id.renderButton(
     document.getElementById('signInDiv').hidden = false
   }
 
-  
   return (
     <>
     <div id="signInDiv">
@@ -91,7 +90,6 @@ google.accounts.id.renderButton(
     <Routes>
       <Route path='dashboard/*' element={ <ProtectedRoutes user={user} signOut={handleSignOut}/> }></Route>
     </Routes>
-
     </>
   )
 }
