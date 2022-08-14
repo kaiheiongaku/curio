@@ -34,7 +34,7 @@ const Login = () => {
   }
   
   const postCompanySite = (user) => {
-    return fetch('https://serene-basin-18348.herokuapp.com/', 
+    return fetch('https://serene-basin-18348.herokuapp.com', 
     {
         method: 'POST',
         headers: { 'Content-Type': 'application/json'},
