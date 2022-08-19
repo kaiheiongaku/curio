@@ -53,13 +53,13 @@ export const UserContextProvider = ({ children }) => {
     {
       /*global google*/
     }
-    google.accounts.id.initialize({
+    google?.accounts.id.initialize({
       client_id:
         "370692924501-o701jqakpplacn0r5cohmiv7q6firec5.apps.googleusercontent.com",
       callback: userCallback
     });
 
-    google.accounts.id.renderButton(document.getElementById("signInDiv"), {
+    google?.accounts.id.renderButton(document.getElementById("signInDiv"), {
       theme: "outline",
       size: "large"
     });
