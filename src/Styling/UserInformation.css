@@ -1,6 +1,8 @@
 .user-information {
+  display: flex;
+  padding-left: 2.5rem;
   background-color: beige;
-  height: 65vh;
   width: 60vw;
   border-radius: 15px;
+  gap: 15rem;
 }

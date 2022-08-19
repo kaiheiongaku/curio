@@ -5,28 +5,28 @@ import '../Styling/SiteNavigation.css'
 const SiteNavigation = () => {
   return (
     <section className="site-navigation">
-      <div className="static-nav-button">
+      {/* <div className="static-nav-button">
         <NavigationButton
           title="Dashboard"
           navTo="dashboard"
           className="site-nav"
            />
-      </div>
-      <NavigationButton 
-        title="Get Topics"
-        navTo="get-topics"
-        className="site-nav"
-        />
+      </div> */}
       <NavigationButton 
         title="My Topics"
         navTo="my-topics"
         className="site-nav"
-      />
-      <NavigationButton 
+        />
+      {/* <NavigationButton 
         title="Settings"
         navTo="settings"
         className="site-nav"
-      />
+        /> */}
+        <NavigationButton 
+          title="Back To Main"
+          navTo=""
+          className="site-nav"
+          />
     </section>
   )
 }

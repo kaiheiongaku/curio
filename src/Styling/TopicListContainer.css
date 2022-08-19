@@ -1,8 +1,21 @@
 .topic-list-container {
   overflow-y: scroll;
-  margin-left: 3.5rem;
+  margin-left: 4rem;
   background-color: white;
   height: 75vh;
-  width: 75vw;
+  width: 70vw;
   border-radius: 17px;
+}
+
+.topic-list-top-bar {
+  gap: 8rem;
+  display: flex;
+  font-weight: 900;
+  margin: 2rem 3.3rem 0;
+}
+
+.topic-dates {
+  display: flex;
+  margin-left: 3.3rem;
+  gap: 5.4rem;
 }

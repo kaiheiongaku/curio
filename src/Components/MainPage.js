@@ -21,15 +21,12 @@ const MainPage = ({user, signOut}) => {
       {Object.keys(user).length !== 0 &&
       <button id="signOutButton" onClick={(e) => signOut(e)}>Sign Out</button>
       }
-      {/* <TrendingContainer 
-        data={trendingData} 
-        /> */}
-
+        {/* <GetTopics /> */}
         <Routes>
-          <Route exact path="dashboard" element={ <Dashboard /> }></Route>
-          <Route exact path="get-topics" element={ <GetTopics />}></Route>
+          <Route exact path="/" element={ <GetTopics /> }></Route>
+          {/* <Route exact path="get-topics" element={ <GetTopics />}></Route> */}
           <Route exact path="my-topics" element={ <MyTopics />}></Route>
-          <Route exact path="settings" element={ <Settings />}></Route>
+          {/* <Route exact path="settings" element={ <Settings />}></Route> */}
           </Routes>
         
     
