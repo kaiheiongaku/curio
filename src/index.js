@@ -5,9 +5,9 @@ import React from 'react';
 import { render } from 'react-dom';
 import reportWebVitals from './reportWebVitals';
 
-
+import { ApolloClient } from '@apollo/client';
 import { ApolloProvider } from '@apollo/react-hooks';
-import ApolloClient, { HttpLink, ApolloLink, concat, InMemoryCache }  from 'apollo-boost';
+import { HttpLink, ApolloLink, concat, InMemoryCache }  from 'apollo-boost';
 
 const httpLink = new HttpLink({
   uri: 'https://megaphone-api.herokuapp.com/graphql'
