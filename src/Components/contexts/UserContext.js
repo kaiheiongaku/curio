@@ -28,7 +28,6 @@ export const UserContextProvider = ({ children }) => {
     .catch(err => console.log("post error", err))
   }
 
-
   const createUserMutation = (email) => {
     const input = { email: email };
     userMutationData({ variables: input });
@@ -49,7 +48,7 @@ export const UserContextProvider = ({ children }) => {
     console.log("logged in");
     var userObject = jwt_decode(response.credential);
     setUser(userObject);
-    postCompanySite(userObject)
+    // postCompanySite(userObject)
     {
       document.getElementById("signInDiv").hidden = true;
     }
