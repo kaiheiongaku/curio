@@ -3,7 +3,12 @@ import { UserContext } from "./contexts/UserContext"
 import { gql, useQuery, useMutation } from "@apollo/client";
 import TrendingContainer from './TrendingContainer';
 import GraphContainer from './GraphContainer';
+import SiteNavigation from './SiteNavigation';
+import GetTopics from './GetTopics';
+import MyTopics from './MyTopics';
+import { Route, Routes } from 'react-router-dom';
 import '../Styling/Dashboard.css'
+import '../Styling/MainPage.css'
 
 const GET_USER_PROFILE = gql`
   query userByEmail($email: String!) {
@@ -31,12 +36,21 @@ const Dashboard = () => {
     <div id="signInDiv">
     </div>
       {user.user && (
-        <section className='dash-section'>
+         <section className='main-page'>
+          <SiteNavigation />
+          <section className='user-info'>
+          <Routes>
+          <Route exact path="/" element={ <GetTopics /> }></Route>
+          {/* <Route exact path="get-topics" element={ <GetTopics />}></Route> */}
+          <Route exact path="my-topics" element={ <MyTopics />}></Route>
+          {/* <Route exact path="settings" element={ <Settings />}></Route> */}
+          </Routes>
+            {/* <h1 className='d-title'>Dashboard</h1>
           <div className='dash-title'>
-            <h1 className='d-title'>Dashboard</h1>
-          </div>
-          <TrendingContainer data={trendingData} />
-          <GraphContainer />
+          </div> */}
+          </section>
+          {/* <TrendingContainer data={trendingData} /> */}
+          {/* <GraphContainer /> */}
           <button
               id="signOutDiv"
               type="button"

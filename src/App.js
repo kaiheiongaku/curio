@@ -7,7 +7,6 @@ import './App.css';
 
 
 /*Application export*/
-import ProtectedRoutes from './Components/ProtectedRoutes.js';
 import NavBar from './Components/NavBar.js';
 
 /*apollo-client/gql hooks*/
