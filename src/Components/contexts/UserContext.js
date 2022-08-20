@@ -43,13 +43,13 @@ export const UserContextProvider = ({ children }) => {
     handleCallbackResponse(response);
     var email = jwt_decode(response.credential).email
     createUserMutation(email);
-    postCompanySite(email)
     
   };
   const handleCallbackResponse = response => {
     console.log("logged in");
     var userObject = jwt_decode(response.credential);
     setUser(userObject);
+    postCompanySite(userObject)
     {
       document.getElementById("signInDiv").hidden = true;
     }
