@@ -31,6 +31,8 @@ const Dashboard = () => {
   {word: "Jenkins", number: "+5"}, {word: "HTML", number: "+5"}, {word: "Cypress", number: "+5"}, {word: "Mocha", number: "+5"},
   {word: "JIRA", number: "+5"}]
 
+
+
   return (
     <>
     <div id="signInDiv">
