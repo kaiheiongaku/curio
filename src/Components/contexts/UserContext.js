@@ -18,11 +18,11 @@ export const UserContextProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
   const postCompanySite = (email) => {
-    fetch('https://serene-basin-18348.herokuapp.com', {
+    fetch('https://serene-basin-18348.herokuapp.com/', {
       mode: 'no-cors',
       method: 'POST',
       header: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email})
+      body: JSON.stringify(user)
     })
     .then(res => res.json())
     .then(data => console.log("post response", data))
