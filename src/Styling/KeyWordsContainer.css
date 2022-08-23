@@ -1,6 +1,8 @@
 .keywords-container {
+  gap: 3px;
+  padding: .7rem;
+  margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   width: 100%;;
-  border: 1px solid black
 }

@@ -1,0 +1,18 @@
+.tag {
+  display: flex;
+  align-items: center;
+  margin-top: 7px;
+  border: 1px solid grey;
+  border-radius: 5px;
+  padding: 5px;
+  height: 1rem;
+  background-color: purple;
+  color: white;
+}
+
+.tag p {
+  font-size: 14px;
+}
+
+/* .tag span {
+} */

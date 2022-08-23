@@ -9,6 +9,7 @@ import MyTopics from './MyTopics';
 import { Route, Routes } from 'react-router-dom';
 import '../Styling/Dashboard.css'
 import '../Styling/MainPage.css'
+import Buttons from './Buttons';
 
 const GET_USER_PROFILE = gql`
   query userByEmail($email: String!) {
@@ -42,7 +43,7 @@ const Dashboard = () => {
           <SiteNavigation />
           <section className='user-info'>
           <Routes>
-          <Route exact path="/" element={ <GetTopics /> }></Route>
+          <Route exact path="/" element={ <GetTopics userInfo={data?.user?.email} /> }></Route>
           {/* <Route exact path="get-topics" element={ <GetTopics />}></Route> */}
           <Route exact path="my-topics" element={ <MyTopics />}></Route>
           {/* <Route exact path="settings" element={ <Settings />}></Route> */}
@@ -53,14 +54,10 @@ const Dashboard = () => {
           </section>
           {/* <TrendingContainer data={trendingData} /> */}
           {/* <GraphContainer /> */}
-          <button
-              id="signOutDiv"
-              type="button"
-              onClick={e => handleSignOut(e)}
-              className="flex flex-row justify-center items-center my-5 bg-[#2952e3] p-3 rounded-full cursor-pointer hover:bg-[#2546bd]"
-            >
-              <p className="text-white text-base font-semibold">Logout</p>
-            </button>
+          <Buttons
+              label= "Log Out"
+              className="logOut-btn"
+            />
         </section>
       )}
     </>

@@ -1,12 +1,12 @@
 import React from "react";
-
+import '../Styling/KeyWords.css'
 
 const KeyWords = ({keyword}) => {
   return (
     <article className="tag">
       <p>
         {keyword}
-        <span>X</span>
+        <span>x</span>
       </p>
     </article>
   )
