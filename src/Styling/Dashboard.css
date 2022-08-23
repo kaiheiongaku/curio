@@ -11,3 +11,15 @@
 .d-title {
   margin: 0;
 }
+
+.logOut-btn {
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  height: 30px;
+  text-align: center;
+  border: none;
+  width: 5rem;
+  background-color: purple;
+  color: white;
+  border-radius: 7px;
+}

@@ -13,7 +13,6 @@ const KeyWordsContainer = () => {
 
   return (
     <section className="keywords-container">
-        <p>This is the keywords container</p>
         {allKeyWords}
     </section>
   )
