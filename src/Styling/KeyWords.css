@@ -14,5 +14,7 @@
   font-size: 14px;
 }
 
-/* .tag span {
-} */
+.tag span {
+  margin-left: 5px;
+  cursor: pointer;
+}
