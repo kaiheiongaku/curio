@@ -4,12 +4,19 @@ import '../Styling/InputContainer.css'
 import FilterContainer from "./FilterContainer";
 import KeyWordsContainer from "./KeyWordsContainer";
 
-const InputContainer = () => {
+const InputContainer = ({keyword, setKeyWord, removeKeyword}) => {
   return (
     <section className="input-container">
       <h1>Keywords/Filters</h1>
-      <InputField />
-      <KeyWordsContainer />
+      <InputField 
+        setKeyWord={setKeyWord}
+        keyword={keyword}
+      />
+      <KeyWordsContainer
+        keyword={keyword} 
+        removeKeyword={removeKeyword}
+        setKeyword={setKeyWord}
+      />
       {/* <FilterContainer /> */}
     </section>
   )

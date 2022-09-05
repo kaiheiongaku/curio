@@ -1,12 +1,12 @@
 import React from "react";
 import '../Styling/KeyWords.css'
 
-const KeyWords = ({keyword}) => {
+const KeyWords = ({keyword, deletedKeyword, removeKeyword}) => {
   return (
     <article className="tag">
       <p>
         {keyword}
-        <span>x</span>
+        <span onClick={() => removeKeyword(deletedKeyword)}>x</span>
       </p>
     </article>
   )
