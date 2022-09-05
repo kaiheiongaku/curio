@@ -1,13 +1,13 @@
 import React from "react";
 import '../Styling/InputField.css'
 
-const InputField = ({tags, setTags}) => {
+const InputField = ({keyword, setKeyword}) => {
 
-  const addTag = (e) => {
-    if(e.key === 'ENTER') {
-      console.log("value of input field", e.target.value)
-      setTags([...tags, e.target.value])
-      e.target.value = ''
+  const addKeyword = (event) => {
+    if(event.key === 'Enter') {
+      // event.preventDefault()
+      setKeyword([...keyword, event.target.value])
+      event.target.value = ''
     }
   }
 
@@ -21,19 +21,19 @@ const InputField = ({tags, setTags}) => {
           id="keywordInput"
           type="text"
           placeholder="Keyword 1"
-          onChange={addTag}
+          onChange={addKeyword}
         />
         <input 
           id="keywordInput"
           type="text"
           placeholder="Keyword 2"
-          onChange={addTag}
+          onChange={addKeyword}
         />
         <input 
           id="keywordInput"
           type="text"
           placeholder="Keyword 3"
-          onChange={addTag}
+          onChange={addKeyword}
         />
         <div className="btn-container">
         {/* <button className="generate-btn">Add KeyWords</button> */}
