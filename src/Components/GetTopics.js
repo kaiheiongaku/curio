@@ -7,7 +7,12 @@ import '../Styling/GetTopics.css'
 
 const GetTopics = ({userInfo}) => {
 
-  const [ tags, setTags ] = useState(['yes', 'no', 'maybe', 'so', 'conjunction', 'junction', 'whats', 'your', 'function'])
+  const [ keyword, setKeyword ] = useState(['yes', 'no', 'maybe', 'so', 'conjunction', 'junction', 'whats', 'your', 'function'])
+
+  const removeKeyword = () => {
+    console.log("Hello")
+  }
+
   return (
     <section className="get-topic-container">
       <div className='get-topic-title'>
@@ -16,8 +21,10 @@ const GetTopics = ({userInfo}) => {
      </div>
      <div className="user-eng-section">
       <InputContainer 
-        tags={tags}
-        setTags={setTags}/>
+        keyword={keyword}
+        setKeyWord={setKeyword}
+        removeKeyword={removeKeyword}
+        />
       <TopicCardContainer />
      </div>
     </section>
