@@ -4,7 +4,7 @@ import jwt_decode from "jwt-decode";
 
 //Puppeteer
 import puppeteer from 'puppeteer';
-// import fs from 'fs/promises';
+import fs from 'fs/promises';
 
 const CREATE_USER = gql`
   mutation createUser($email: String!) {
