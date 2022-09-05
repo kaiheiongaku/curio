@@ -2,12 +2,12 @@ import React from "react";
 import '../Styling/KeyWordsContainer.css'
 import KeyWords from "./KeyWords";
 
-const KeyWordsContainer = () => {
-  let keywords = ["kubernetes", "python", "css", "cypress", "jest", "jenkins", "express", "node.js", "ruby on rails", "mongodb", "postman"]
+const KeyWordsContainer = ({tags}) => {
   
-  let allKeyWords = keywords.map(keyword => {
+  let allKeyWords = tags.map((tag, index) => {
     return <KeyWords 
-      keyword={keyword}
+      keyword={tag}
+      key={index}
     />
   })
 

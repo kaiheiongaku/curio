@@ -7,10 +7,12 @@ const TopicCardContainer = () => {
 let topics = ["Once upon a time", "there was a developer", "who loved ginger bread", "and edible homes.", "she loved frosting",
 "and all sorts of sprinkles", "all her little dog, too"]
 
-let allTopics = topics.map(topic => {
+let allTopics = topics.map((topic, index) => {
   return (
     <TopicCard 
      topic={topic}
+     key={index}
+
      />
   )
 })
