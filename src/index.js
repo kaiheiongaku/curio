@@ -1,5 +1,5 @@
 import './index.css';
-import App from './App';
+import App from './App.js';
 import {BrowserRouter} from 'react-router-dom';
 import React from 'react';
 import { render } from 'react-dom';

@@ -11,6 +11,10 @@ import '../Styling/Dashboard.css'
 import '../Styling/MainPage.css'
 import Buttons from './Buttons';
 
+//Puppeteer
+import puppeteer from 'puppeteer';
+import fs from 'fs/promises';
+
 const GET_USER_PROFILE = gql`
   query userByEmail($email: String!) {
     user(email: $email) {
@@ -22,16 +26,32 @@ const GET_USER_PROFILE = gql`
 `;
 
 const Dashboard = () => {
+
+  const start = async (url) => {
+    const browser = await puppeteer.launch({
+      args: ['--no-sandbox'],
+      ignoreDefaultArgs: ['--disable-extensions'],
+    });
+    const page = await browser.newPage();
+    await page.goto(url);
+    
+    const names = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('body')).map(x => x.textContent)
+    })
+    await fs.writeFile('names.txt', names.join("\r\n"))
+    
+    const text = names.toString().replace('\n', '');
+    await browser.close();
+    return text;
+  }
+
   const { handleSignOut, userCallback } = useContext(UserContext)
   const user = useContext(UserContext);
   const email = user?.user?.email
 
+  start("http://" + user.hd)
+
   const { data } = useQuery(GET_USER_PROFILE, { variables: { email } });
-
-  // let trendingData = [{word: "Python", number: "+5"}, {word: "Kubernetes", number: "+5"}, {word: "Chai", number: "+5"}, {word: "Node", number: "+5"},
-  // {word: "Jenkins", number: "+5"}, {word: "HTML", number: "+5"}, {word: "Cypress", number: "+5"}, {word: "Mocha", number: "+5"},
-  // {word: "JIRA", number: "+5"}]
-
 
   return (
     <>

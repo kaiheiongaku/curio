@@ -17,16 +17,6 @@ export const UserContext = React.createContext();
 export const UserContextProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
-  const postCompanySite = (user) => {
-    fetch('https://mighty-plains-99080.herokuapp.com/', {
-      method: 'POST',
-      header: {'Content-Type': 'application/json'},
-      body: JSON.stringify(user)
-    })
-    .then(res => res.json())
-    .then(data => console.log("post response", data))
-    .catch(err => console.log("post error", err))
-  }
 
   const createUserMutation = (email) => {
     const input = { email: email };
@@ -49,7 +39,7 @@ export const UserContextProvider = ({ children }) => {
     console.log("logged in");
     var userObject = jwt_decode(response.credential);
     setUser(userObject);
-    postCompanySite(userObject)
+    // postCompanySite(userObject)
     {
       document.getElementById("signInDiv").hidden = true;
     }

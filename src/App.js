@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { UserContext, UserContextProvider } from "./Components/contexts/UserContext";
-import Dashboard from "./Components/Dashboard"
+import { UserContext, UserContextProvider } from "./Components/contexts/UserContext.js";
+import Dashboard from "./Components/Dashboard.js"
 import { Route, Routes, HashRouter } from 'react-router-dom';
 import { Navigate, NavLink } from 'react-router-dom';
 import './App.css';
