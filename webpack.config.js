@@ -10,8 +10,21 @@ module.exports = {
                "buffer": require.resolve("buffer/"),
                "assert": require.resolve("assert/")
                 }, 
-    extensions: [".js", ".jsx"]
-  },
+         extensions: ['', ".js", ".jsx"],
+  module: {
+      loaders: [
+         {
+           test: /\.jsx?$/,
+           loader: 'babel',
+           exclude: /node_modules/,
+           query: {
+           cacheDirectory: true,
+           presets: ['react', 'es2015']
+          }
+         }
+       ]
+     }
+    },
 }
 
 const NodePolyfillPlugin = require("node-polyfill-webpack-plugin");
@@ -21,3 +34,27 @@ module.exports = {
     config.plugin("polyfills").use(NodePolyfillPlugin);
   },
 };
+
+// module.exports = {
+//   entry: './app/assets/frontend/main.jsx',
+//   output: {
+//     path: __dirname + '/app/assets/javascripts',
+//     filename: 'bundle.js'
+//   },
+//   resolve: {
+//     extensions: ['', '.js', '.jsx']
+//   },
+//   module: {
+//     loaders: [
+//       {
+//         test: /\.jsx?$/,
+//         loader: 'babel',
+//         exclude: /node_modules/,
+//         query: {
+//           cacheDirectory: true,
+//           presets: ['react', 'es2015']
+//         }
+//       }
+//     ]
+//   }
+// }
