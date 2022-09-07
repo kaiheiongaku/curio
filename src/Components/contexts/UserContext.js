@@ -2,10 +2,6 @@ import React, { useEffect, useState } from "react";
 import { gql, useQuery, useMutation } from "@apollo/client";
 import jwt_decode from "jwt-decode";
 
-//Puppeteer
-import puppeteer from 'puppeteer';
-import fs from 'fs/promises';
-
 const CREATE_USER = gql`
   mutation createUser($email: String!) {
     createUser(input: { email: $email }) {
@@ -21,23 +17,6 @@ export const UserContext = React.createContext();
 export const UserContextProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
-  const start = async (url) => {
-    const browser = await puppeteer.launch({
-      args: ['--no-sandbox'],
-      ignoreDefaultArgs: ['--disable-extensions'],
-    });
-    const page = await browser.newPage();
-    await page.goto(url);
-    
-    const names = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll('body')).map(x => x.textContent)
-    })
-    await fs.writeFile('names.txt', names.join("\r\n"))
-    
-    const text = names.toString().replace('\n', '');
-    await browser.close();
-    return text;
-  }
 
   // const postCompanySite = (user) => {
   //   fetch('https://mighty-plains-99080.herokuapp.com/', {
